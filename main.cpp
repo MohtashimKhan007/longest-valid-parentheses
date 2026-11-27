@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int longestValidParentheses(string s) {
+    stack<int> st;
+    st.push(-1);
+    int ans = 0;
+
+    for (int i = 0; i < s.size(); i++) {
+        if (s[i] == '(') {
+            st.push(i);
+        }
+        else if (!st.empty()) {
+            st.pop();
+            if (st.empty()) {
+                st.push(i);
+            }
+            else {
+                ans = max(ans, i - st.top());
+            }
+        }
+        else {
+            st.push(i);
+        }
+    }
+
+    return ans;
+}
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << longestValidParentheses(s) << endl;
+    return 0;
+}
